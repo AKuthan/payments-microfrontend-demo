@@ -1,0 +1,32 @@
+{
+  "name": "@demo/shell",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@ant-design/icons": "^6.3.4",
+    "@demo/shared": "workspace:*",
+    "@reduxjs/toolkit": "^2.17.0",
+    "antd": "^6.7.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-redux": "^9.3.3",
+    "react-router": "^8.5.5"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "html-webpack-plugin": "^5.6.8",
+    "swc-loader": "^0.2.7",
+    "webpack": "^5.114.4",
+    "webpack-cli": "^8.0.0",
+    "webpack-dev-server": "^6.4.1"
+  },
+  "scripts": {
+    "dev": "webpack serve --mode development",
+    "build": "webpack --mode production",
+    "typecheck": "tsc --noEmit"
+  }
+}
