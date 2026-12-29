@@ -46,7 +46,13 @@ describe('queryInvoices', () => {
   const records = [
     record({ id: 'a', number: 'INV-1', customerName: 'Oakmill Catering', totalMinor: 300 }),
     record({ id: 'b', number: 'INV-2', customerName: 'Bluefinch Supplies', totalMinor: 100 }),
-    record({ id: 'c', number: 'INV-3', customerName: 'Copperfield Tools', totalMinor: 200, paidMinor: 200 }),
+    record({
+      id: 'c',
+      number: 'INV-3',
+      customerName: 'Copperfield Tools',
+      totalMinor: 200,
+      paidMinor: 200,
+    }),
   ];
 
   it('pages the result and reports the total', () => {
@@ -83,7 +89,9 @@ describe('createSeedInvoices', () => {
   });
 
   it('covers every invoice status', () => {
-    const statuses = new Set(createSeedInvoices(TODAY).map((invoice) => deriveStatus(invoice, TODAY)));
+    const statuses = new Set(
+      createSeedInvoices(TODAY).map((invoice) => deriveStatus(invoice, TODAY)),
+    );
     expect([...statuses].sort()).toEqual(['open', 'overdue', 'paid', 'partially_paid']);
   });
 });

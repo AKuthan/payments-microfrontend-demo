@@ -88,11 +88,18 @@ function isStringArray(value: unknown): value is string[] {
   return Array.isArray(value) && value.every((item) => typeof item === 'string');
 }
 
+/** Reads one property of the request body without assuming the body has the right shape. */
+function readField(body: unknown, field: string): unknown {
+  if (typeof body !== 'object' || body === null) {
+    return undefined;
+  }
+  return (body as Record<string, unknown>)[field];
+}
+
 app.post('/api/payments', (request, response) => {
-  const body: unknown = request.body;
-  const invoiceIds = typeof body === 'object' && body !== null && 'invoiceIds' in body ? body.invoiceIds : undefined;
-  const methodId = typeof body === 'object' && body !== null && 'methodId' in body ? body.methodId : undefined;
-  const reference = typeof body === 'object' && body !== null && 'reference' in body ? body.reference : undefined;
+  const invoiceIds = readField(request.body, 'invoiceIds');
+  const methodId = readField(request.body, 'methodId');
+  const reference = readField(request.body, 'reference');
 
   if (!isStringArray(invoiceIds) || invoiceIds.length === 0) {
     sendError(response, 400, 'VALIDATION_ERROR', 'Select at least one invoice.');

@@ -61,6 +61,7 @@ function createBaseConfig({ mode }) {
       ],
     },
     performance: { hints: false },
+    stats: 'errors-warnings',
   };
 }
 

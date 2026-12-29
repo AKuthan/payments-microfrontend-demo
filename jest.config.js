@@ -1,17 +1,15 @@
 // One Jest configuration for the whole workspace. `pnpm test` runs every *.test.ts(x) file.
 
-// react-router is published as ES modules only, so Jest has to compile it like our own code.
-// With pnpm the real path is node_modules/.pnpm/react-router@x/node_modules/react-router/...
-const ESM_PACKAGES = ['react-router'];
-
 /** @type {import('jest').Config} */
 module.exports = {
+  // jsdom gives the component tests a browser-like document to render into.
   testEnvironment: 'jsdom',
   roots: ['<rootDir>/apps', '<rootDir>/packages'],
   testMatch: ['**/*.test.ts', '**/*.test.tsx'],
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
+  // TypeScript and JSX are compiled with SWC, the same compiler webpack uses for the apps.
   transform: {
-    '^.+\\.(t|j|mj)sx?$': [
+    '^.+\\.tsx?$': [
       '@swc/jest',
       {
         jsc: {
@@ -22,5 +20,4 @@ module.exports = {
       },
     ],
   },
-  transformIgnorePatterns: [`[/\\\\]node_modules[/\\\\](?!(\\.pnpm|${ESM_PACKAGES.join('|')})[/\\\\@])`],
 };
