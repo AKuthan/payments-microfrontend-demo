@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "description": "Micro-frontend demo: a payments back-office panel",
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "pnpm -r --parallel run dev",
     "build": "pnpm -r run build",
