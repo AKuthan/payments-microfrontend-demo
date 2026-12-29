@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Install scripts are blocked by default in pnpm. Neither of these is needed:
+# both packages ship prebuilt binaries as optional dependencies.
+allowBuilds:
+  '@swc/core': false
+  '@parcel/watcher': false
+  esbuild: false
